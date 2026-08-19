@@ -10,11 +10,76 @@
             color: #ffffff;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            justify-content: center;
             padding: 40px 20px;
             margin: 0;
         }
+
+        /* Nowe style dla układu z paskiem bocznym */
+        .layout-wrapper {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            max-width: 1300px;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #153050; /* Ciemniejszy odcień dla kontrastu */
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #356b9c;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        #verb-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #verb-list li {
+            padding: 8px 0;
+            font-size: 15px;
+            border-bottom: 1px solid #356b9c;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        #verb-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Style dla stanu słówek na liście */
+        .verb-active {
+            color: #e08b7d;
+            font-weight: bold;
+        }
+
+        .verb-crossed {
+            text-decoration: line-through;
+            color: #607d8b; /* Wypłowiały szary */
+            font-weight: normal;
+        }
+
+        /* Koniec nowych stylów układu */
 
         h1, h2 {
             font-weight: 400;
@@ -140,34 +205,59 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Dostosowanie do ekranów urządzeń mobilnych */
+        @media (max-width: 900px) {
+            .layout-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+            .sidebar {
+                width: 100%;
+                max-width: 400px;
+                order: 2; /* Sidebar ląduje na dole na telefonach */
+            }
+            .main-content {
+                order: 1;
+            }
+        }
+
     </style>
 </head>
 <body>
 
-    <div class="controls">
-        <button onclick="randomizeVerb()">Random new verb</button>
-        <button onclick="checkAnswers()" id="btn-check-answers" class="btn-check">Check answer</button>
-        <button onclick="showAnswers()" id="btn-show-answers" class="btn-secondary">Show answer</button>
-    </div>
+    <div class="layout-wrapper">
+        <div class="main-content">
+            <div class="controls">
+                <button onclick="randomizeVerb()">Random new verb</button>
+                <button onclick="checkAnswers()" id="btn-check-answers" class="btn-check">Check answer</button>
+                <button onclick="showAnswers()" id="btn-show-answers" class="btn-secondary">Show answer</button>
+            </div>
 
-    <h1>Fill in the table for the verb: <span id="verb-display" class="verb-highlight"></span></h1>
+            <h1>Fill in the table for the verb: <span id="verb-display" class="verb-highlight"></span></h1>
 
-    <div class="table-container">
-        <table id="practice-table">
-            <thead id="practice-thead"></thead>
-            <tbody id="practice-tbody"></tbody>
-            <tfoot id="practice-tfoot"></tfoot>
-        </table>
-    </div>
+            <div class="table-container">
+                <table id="practice-table">
+                    <thead id="practice-thead"></thead>
+                    <tbody id="practice-tbody"></tbody>
+                    <tfoot id="practice-tfoot"></tfoot>
+                </table>
+            </div>
 
-    <div id="answers-container">
-        <h2>Answers: <span id="answer-verb-name" class="verb-highlight"></span><span id="answer-verb-type" class="verb-type"></span></h2>
-        <div class="table-container">
-            <table id="conjugationTable">
-                <thead id="answer-thead"></thead>
-                <tbody id="answer-tbody"></tbody>
-            </table>
+            <div id="answers-container">
+                <h2>Answers: <span id="answer-verb-name" class="verb-highlight"></span><span id="answer-verb-type" class="verb-type"></span></h2>
+                <div class="table-container">
+                    <table id="conjugationTable">
+                        <thead id="answer-thead"></thead>
+                        <tbody id="answer-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
+
+        <aside class="sidebar">
+            <h2>Lista Czasowników</h2>
+            <ul id="verb-list"></ul>
+        </aside>
     </div>
 
     <script>
@@ -407,6 +497,18 @@
         const verbsKeys = Object.keys(verbDatabase);
         let currentVerb = "";
 
+        // Generowanie listy w pasku bocznym
+        function renderVerbList() {
+            const list = document.getElementById("verb-list");
+            list.innerHTML = "";
+            verbsKeys.forEach(verb => {
+                const li = document.createElement("li");
+                li.textContent = verb;
+                li.id = "sidebar-verb-" + verb;
+                list.appendChild(li);
+            });
+        }
+
         function renderPracticeTable(verbKey) {
             const data = verbDatabase[verbKey];
             
@@ -459,8 +561,23 @@
         }
 
         function randomizeVerb() {
+            // Przekreśl i odznacz poprzedni czasownik przed wylosowaniem nowego
+            if (currentVerb !== "") {
+                const oldLi = document.getElementById('sidebar-verb-' + currentVerb);
+                if (oldLi) {
+                    oldLi.classList.add('verb-crossed');
+                    oldLi.classList.remove('verb-active');
+                }
+            }
+
             const randomIndex = Math.floor(Math.random() * verbsKeys.length);
             currentVerb = verbsKeys[randomIndex];
+            
+            // Podświetl nowo wylosowany czasownik
+            const newLi = document.getElementById('sidebar-verb-' + currentVerb);
+            if (newLi) {
+                newLi.classList.add('verb-active');
+            }
             
             document.getElementById("verb-display").textContent = currentVerb;
             document.getElementById("answer-verb-name").textContent = currentVerb;
@@ -512,39 +629,42 @@
             });
         }
 
-        window.onload = randomizeVerb;
-        // Add event listener for arrow key navigation
+// Inicjalizacja listy słówek po załadowaniu strony
+        window.onload = function() {
+            renderVerbList();
+            randomizeVerb();
+        };
+
+        // Nawigacja strzałkami góra / dół po polach tabeli
         document.getElementById('practice-tbody').addEventListener('keydown', function(e) {
-    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-        const currentInput = e.target;
-        
+            if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                const currentInput = e.target;
 
-        if (currentInput.tagName.toLowerCase() !== 'input') return;
+                if (currentInput.tagName.toLowerCase() !== 'input') return;
 
+                const currentTd = currentInput.closest('td');
+                const currentTr = currentTd.closest('tr');
+                const tbody = currentTr.closest('tbody');
 
-        const currentTd = currentInput.closest('td');
-        const currentTr = currentTd.closest('tr');
-        const tbody = currentTr.closest('tbody');
+                const cellIndex = Array.from(currentTr.children).indexOf(currentTd);
+                const rowIndex = Array.from(tbody.children).indexOf(currentTr);
 
-        const cellIndex = Array.from(currentTr.children).indexOf(currentTd);
-        const rowIndex = Array.from(tbody.children).indexOf(currentTr);
-
-        let targetRow;
-        if (e.key === 'ArrowUp' && rowIndex > 0) {
-            targetRow = tbody.children[rowIndex - 1];
-        } 
-        else if (e.key === 'ArrowDown' && rowIndex < tbody.children.length - 1) {
-            targetRow = tbody.children[rowIndex + 1];
-        }
-        if (targetRow) {
-            const targetInput = targetRow.children[cellIndex].querySelector('input');
-            if (targetInput) {
-                targetInput.focus();
-                e.preventDefault(); 
+                let targetRow;
+                if (e.key === 'ArrowUp' && rowIndex > 0) {
+                    targetRow = tbody.children[rowIndex - 1];
+                } 
+                else if (e.key === 'ArrowDown' && rowIndex < tbody.children.length - 1) {
+                    targetRow = tbody.children[rowIndex + 1];
+                }
+                if (targetRow) {
+                    const targetInput = targetRow.children[cellIndex].querySelector('input');
+                    if (targetInput) {
+                        targetInput.focus();
+                        e.preventDefault(); 
+                    }
+                }
             }
-        }
-    }
-});
+        });
     </script>
 
 </body>
