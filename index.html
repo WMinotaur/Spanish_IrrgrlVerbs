@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +16,6 @@
             margin: 0;
         }
 
-        /* Nowe style dla układu z paskiem bocznym */
         .layout-wrapper {
             display: flex;
             flex-direction: row;
@@ -35,7 +35,7 @@
 
         .sidebar {
             width: 200px;
-            background-color: #153050; /* Ciemniejszy odcień dla kontrastu */
+            background-color: #153050;
             padding: 20px;
             border-radius: 8px;
             border: 1px solid #356b9c;
@@ -61,13 +61,19 @@
             border-bottom: 1px solid #356b9c;
             text-transform: uppercase;
             transition: all 0.3s ease;
+            cursor: pointer;
+            /* Dodano kursor wskaźnika, aby sugerować klikalność */
+        }
+
+        #verb-list li:hover {
+            color: #4fc3f7;
+            /* Kolor po najechaniu myszką */
         }
 
         #verb-list li:last-child {
             border-bottom: none;
         }
 
-        /* Style dla stanu słówek na liście */
         .verb-active {
             color: #e08b7d;
             font-weight: bold;
@@ -75,19 +81,26 @@
 
         .verb-crossed {
             text-decoration: line-through;
-            color: #607d8b; /* Wypłowiały szary */
+            color: #607d8b;
             font-weight: normal;
         }
 
-        /* Koniec nowych stylów układu */
-
-        h1, h2 {
+        h1,
+        h2 {
             font-weight: 400;
             margin-bottom: 20px;
         }
 
-        h1 { font-size: 24px; }
-        h2 { font-size: 20px; border-bottom: 2px solid #356b9c; padding-bottom: 10px; width: 100%; }
+        h1 {
+            font-size: 24px;
+        }
+
+        h2 {
+            font-size: 20px;
+            border-bottom: 2px solid #356b9c;
+            padding-bottom: 10px;
+            width: 100%;
+        }
 
         .verb-highlight {
             font-weight: bold;
@@ -121,13 +134,26 @@
             transition: background-color 0.3s;
         }
 
-        button:hover { background-color: #d17869; }
-        
-        .btn-secondary { background-color: #4fc3f7; }
-        .btn-secondary:hover { background-color: #29b6f6; }
+        button:hover {
+            background-color: #d17869;
+        }
 
-        .btn-check { background-color: #4caf50; color: #ffffff; }
-        .btn-check:hover { background-color: #43a047; }
+        .btn-secondary {
+            background-color: #4fc3f7;
+        }
+
+        .btn-secondary:hover {
+            background-color: #29b6f6;
+        }
+
+        .btn-check {
+            background-color: #4caf50;
+            color: #ffffff;
+        }
+
+        .btn-check:hover {
+            background-color: #43a047;
+        }
 
         .table-container {
             width: 100%;
@@ -142,8 +168,12 @@
             width: 100%;
         }
 
-        th, td { padding: 12px 15px; vertical-align: top; }
-        
+        th,
+        td {
+            padding: 12px 15px;
+            vertical-align: top;
+        }
+
         th {
             font-weight: bold;
             font-size: 14px;
@@ -181,7 +211,9 @@
             transition: border-bottom 0.3s ease, color 0.3s ease;
         }
 
-        input[type="text"]:focus { border-bottom: 1px solid #e08b7d; }
+        input[type="text"]:focus {
+            border-bottom: 1px solid #e08b7d;
+        }
 
         .time-markers th {
             color: #e08b7d;
@@ -190,7 +222,10 @@
             padding-top: 25px;
         }
 
-        .hl { color: #ff7043; font-weight: bold; }
+        .hl {
+            color: #ff7043;
+            font-weight: bold;
+        }
 
         #answers-container {
             display: none;
@@ -201,28 +236,36 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        /* Dostosowanie do ekranów urządzeń mobilnych */
         @media (max-width: 900px) {
             .layout-wrapper {
                 flex-direction: column;
                 align-items: center;
             }
+
             .sidebar {
                 width: 100%;
                 max-width: 400px;
-                order: 2; /* Sidebar ląduje na dole na telefonach */
+                order: 2;
             }
+
             .main-content {
                 order: 1;
             }
         }
-
     </style>
 </head>
+
 <body>
 
     <div class="layout-wrapper">
@@ -244,7 +287,8 @@
             </div>
 
             <div id="answers-container">
-                <h2>Answers: <span id="answer-verb-name" class="verb-highlight"></span><span id="answer-verb-type" class="verb-type"></span></h2>
+                <h2>Answers: <span id="answer-verb-name" class="verb-highlight"></span><span id="answer-verb-type"
+                        class="verb-type"></span></h2>
                 <div class="table-container">
                     <table id="conjugationTable">
                         <thead id="answer-thead"></thead>
@@ -389,7 +433,7 @@
             },
             "cerrar": {
                 type: "(stem-changing verb)",
-                columns: [ { title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" } ],
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
                     { pronoun: "yo", forms: ["c<span class='hl'>ie</span>rro", "cerré", "he cerrado", "cerraré"] },
                     { pronoun: "tú", forms: ["c<span class='hl'>ie</span>rras", "cerraste", "has cerrado", "cerrarás"] },
@@ -401,7 +445,7 @@
             },
             "encontrar": {
                 type: "(stem-changing verb)",
-                columns: [ { title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" } ],
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
                     { pronoun: "yo", forms: ["enc<span class='hl'>ue</span>ntro", "encontré", "he encontrado", "encontraré"] },
                     { pronoun: "tú", forms: ["enc<span class='hl'>ue</span>ntras", "encontraste", "has encontrado", "encontrarás"] },
@@ -413,7 +457,7 @@
             },
             "jugar": {
                 type: "(stem-changing verb)",
-                columns: [ { title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" } ],
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
                     { pronoun: "yo", forms: ["j<span class='hl'>ue</span>go", "jugué", "he jugado", "jugaré"] },
                     { pronoun: "tú", forms: ["j<span class='hl'>ue</span>gas", "jugaste", "has jugado", "jugarás"] },
@@ -425,7 +469,7 @@
             },
             "dormir": {
                 type: "(stem-changing irregular verb)",
-                columns: [ { title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" } ],
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
                     { pronoun: "yo", forms: ["d<span class='hl'>ue</span>rmo", "dormí", "he dormido", "dormiré"] },
                     { pronoun: "tú", forms: ["d<span class='hl'>ue</span>rmes", "dormiste", "has dormido", "dormirás"] },
@@ -437,7 +481,7 @@
             },
             "querer": {
                 type: "(stem-changing irregular verb)",
-                columns: [ { title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" } ],
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
                     { pronoun: "yo", forms: ["qu<span class='hl'>ie</span>ro", "qu<span class='hl'>is</span>e", "he querido", "que<span class='hl'>rr</span>é"] },
                     { pronoun: "tú", forms: ["qu<span class='hl'>ie</span>res", "qu<span class='hl'>is</span>iste", "has querido", "que<span class='hl'>rr</span>ás"] },
@@ -449,7 +493,7 @@
             },
             "pedir": {
                 type: "(stem-changing irregular verb)",
-                columns: [ { title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" } ],
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
                     { pronoun: "yo", forms: ["p<span class='hl'>i</span>do", "pedí", "he pedido", "pediré"] },
                     { pronoun: "tú", forms: ["p<span class='hl'>i</span>des", "pediste", "has pedido", "pedirás"] },
@@ -461,7 +505,7 @@
             },
             "dar": {
                 type: "",
-                columns: [ { title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" } ],
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
                     { pronoun: "yo", forms: ["do<span class='hl'>y</span>", "d<span class='hl'>i</span>", "he dado", "daré"] },
                     { pronoun: "tú", forms: ["das", "d<span class='hl'>i</span>ste", "has dado", "darás"] },
@@ -473,7 +517,7 @@
             },
             "perder": {
                 type: "(stem-changing verb)",
-                columns: [ { title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" } ],
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
                     { pronoun: "yo", forms: ["p<span class='hl'>ie</span>rdo", "perdí", "he perdido", "perderé"] },
                     { pronoun: "tú", forms: ["p<span class='hl'>ie</span>rdes", "perdiste", "has perdido", "perderás"] },
@@ -505,13 +549,14 @@
                 const li = document.createElement("li");
                 li.textContent = verb;
                 li.id = "sidebar-verb-" + verb;
+                // Dodano zdarzenie onclick, aby można było wybrać czasownik z listy
+                li.onclick = () => selectVerb(verb);
                 list.appendChild(li);
             });
         }
 
         function renderPracticeTable(verbKey) {
             const data = verbDatabase[verbKey];
-            
             let theadHtml = '<tr><th></th>';
             let tfootHtml = '<tr class="time-markers"><th></th>';
 
@@ -539,7 +584,6 @@
 
         function renderAnswerTable(verbKey) {
             const data = verbDatabase[verbKey];
-            
             let theadHtml = '<tr><th></th>';
             data.columns.forEach(col => {
                 const subText = col.sub ? `<span class="sub-header">${col.sub}</span>` : '';
@@ -559,9 +603,9 @@
             document.getElementById('answer-thead').innerHTML = theadHtml;
             document.getElementById('answer-tbody').innerHTML = tbodyHtml;
         }
-
-        function randomizeVerb() {
-            // Przekreśl i odznacz poprzedni czasownik przed wylosowaniem nowego
+        // Nowa funkcja do obsługi wyboru czasownika (z listy lub losowania)
+        function selectVerb(verb) {
+            // Przekreśl i odznacz poprzedni czasownik
             if (currentVerb !== "") {
                 const oldLi = document.getElementById('sidebar-verb-' + currentVerb);
                 if (oldLi) {
@@ -570,15 +614,12 @@
                 }
             }
 
-            const randomIndex = Math.floor(Math.random() * verbsKeys.length);
-            currentVerb = verbsKeys[randomIndex];
-            
-            // Podświetl nowo wylosowany czasownik
+            currentVerb = verb;
+            // Podświetl nowo wybrany czasownik
             const newLi = document.getElementById('sidebar-verb-' + currentVerb);
             if (newLi) {
                 newLi.classList.add('verb-active');
             }
-            
             document.getElementById("verb-display").textContent = currentVerb;
             document.getElementById("answer-verb-name").textContent = currentVerb;
             document.getElementById("answer-verb-type").textContent = verbDatabase[currentVerb].type;
@@ -589,10 +630,15 @@
             document.getElementById("btn-show-answers").style.display = "inline-block";
         }
 
+        function randomizeVerb() {
+            const randomIndex = Math.floor(Math.random() * verbsKeys.length);
+            selectVerb(verbsKeys[randomIndex]);
+        }
+
         function showAnswers() {
             renderAnswerTable(currentVerb);
             document.getElementById("answers-container").style.display = "block";
-            document.getElementById("btn-show-answers").style.display = "none"; 
+            document.getElementById("btn-show-answers").style.display = "none";
         }
 
         function cleanString(str) {
@@ -602,7 +648,7 @@
                 .toLowerCase()
                 .trim()
                 .normalize("NFD")
-                .replace(/[̀-ͯ]/g, ""); 
+                .replace(/[̀-ͯ]/g, "");
         }
 
         function checkAnswers() {
@@ -617,20 +663,24 @@
                 inputs.forEach((input, colIndex) => {
                     const userAnswer = cleanString(input.value);
                     const expectedAnswer = cleanString(expectedForms[colIndex]);
-                
                     if (userAnswer === expectedAnswer && userAnswer !== "") {
                         input.style.color = "#4caf50";
-                        input.style.borderBottomColor = "#4caf50"; 
+                        input.style.borderBottomColor = "#4caf50";
                     } else if (userAnswer !== "") {
-                        input.style.color = "#f44336"; 
-                        input.style.borderBottomColor = "#f44336"; 
+                        input.style.color = "#f44336";
+                        input.style.borderBottomColor = "#f44336";
                     }
                 });
             });
         }
 
+<<<<<<< HEAD
 // Inicjalizacja listy słówek po załadowaniu strony
         window.onload = function() {
+=======
+        // Inicjalizacja listy słówek po załadowaniu strony
+        window.onload = function () {
+>>>>>>> 456d526 (Enable user to pick verb)
             renderVerbList();
             randomizeVerb();
         };
@@ -668,4 +718,5 @@
     </script>
 
 </body>
+
 </html>
