@@ -11,8 +11,11 @@
     <body>
         <div class="layout-wrapper">
             <div class="main-content">
+                <!-- On phones this becomes a bar fixed to the bottom of the screen, with the short labels -->
                 <div class="controls">
-                    <button id="btn-random">Random new verb</button>
+                    <button id="btn-random">
+                        <span class="label-long">Random new verb</span><span class="label-short">Random</span>
+                    </button>
                     <button id="btn-check-answers" class="btn-check">Check answer</button>
                     <button
                         id="btn-toggle-answers"
@@ -20,11 +23,22 @@
                         aria-controls="answers-container"
                         aria-expanded="false"
                     >
-                        Show answer
+                        <span class="label-long">Show answer</span><span class="label-short">Answer</span>
                     </button>
                 </div>
 
-                <h1>Fill in the table for the verb: <span id="verb-display" class="verb-highlight"></span></h1>
+                <div class="verb-header">
+                    <h1>
+                        <span class="verb-prompt">Fill in the table for the verb: </span
+                        ><span id="verb-display" class="verb-highlight"></span>
+                    </h1>
+                    <!-- Phones only: opens the verb list as a dropdown -->
+                    <button id="btn-verb-list" aria-controls="verb-sidebar" aria-expanded="false">Verbs ▾</button>
+                </div>
+
+                <!-- Phones only: one tense at a time -->
+                <div id="tense-tabs" class="tense-tabs" role="tablist" aria-label="Tenses"></div>
+                <div class="tense-info"><span id="tense-marker"></span><span id="tense-counter"></span></div>
 
                 <div class="table-container">
                     <table id="practice-table">
@@ -48,7 +62,7 @@
                 </div>
             </div>
 
-            <aside class="sidebar">
+            <aside id="verb-sidebar" class="sidebar">
                 <h2>Verb List</h2>
                 <ul id="verb-list"></ul>
             </aside>

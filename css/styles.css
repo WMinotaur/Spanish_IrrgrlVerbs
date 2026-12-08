@@ -263,6 +263,19 @@ input[type="text"].is-wrong {
     }
 }
 
+/* Phone-only elements: hidden on wider screens (see the max-width: 700px block below) */
+.label-short,
+#btn-verb-list,
+.tense-tabs,
+.tense-info,
+.inline-answer {
+    display: none;
+}
+
+.verb-header {
+    display: contents;
+}
+
 @media (max-width: 900px) {
     .layout-wrapper {
         flex-direction: column;
@@ -277,5 +290,207 @@ input[type="text"].is-wrong {
 
     .main-content {
         order: 1;
+    }
+}
+
+/* ---------- Phones: one tense at a time, buttons in a bar at the bottom ---------- */
+@media (max-width: 700px) {
+    body {
+        padding: 16px 16px 96px; /* bottom: room for the fixed button bar */
+    }
+
+    .main-content {
+        align-items: stretch;
+    }
+
+    /* header: small prompt, big verb, "Verbs" button on the right */
+    .verb-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+    }
+
+    .verb-prompt {
+        display: block;
+    }
+
+    h1 .verb-highlight {
+        display: block;
+        margin-top: 2px;
+        font-size: 32px;
+        letter-spacing: normal;
+    }
+
+    #btn-verb-list {
+        display: block;
+        flex-shrink: 0;
+        padding: 10px 14px;
+        font-size: 15px;
+        background-color: var(--panel);
+    }
+
+    /* verb list: dropdown panel under the header */
+    .sidebar {
+        display: none;
+        position: fixed;
+        top: 76px;
+        left: 16px;
+        right: 16px;
+        width: auto;
+        max-width: none;
+        max-height: calc(100vh - 190px);
+        overflow-y: auto;
+        box-sizing: border-box;
+        z-index: 20;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar.open {
+        display: block;
+    }
+
+    #verb-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 16px;
+    }
+
+    #verb-list li:nth-last-child(2) {
+        border-bottom: none;
+    }
+
+    /* buttons: bar fixed to the bottom of the screen */
+    .controls {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr 1fr;
+        gap: 8px;
+        margin: 0;
+        padding: 12px 16px;
+        background-color: var(--panel);
+        border-top: 1px solid var(--line);
+    }
+
+    .controls button {
+        padding: 13px 6px;
+        font-size: 15px;
+    }
+
+    .label-long {
+        display: none;
+    }
+
+    .label-short {
+        display: inline;
+    }
+
+    /* tense tabs */
+    .tense-tabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: 18px -16px 4px;
+        padding: 0 16px;
+    }
+
+    .tense-tab {
+        flex: none;
+        padding: 8px 12px;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        color: var(--muted);
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+    }
+
+    .tense-tab.active {
+        background-color: var(--accent);
+        color: var(--bg);
+    }
+
+    /* green dot: all forms of this tense are correct */
+    .tense-tab.done::after {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-left: 6px;
+        border-radius: 50%;
+        background-color: var(--correct);
+        vertical-align: middle;
+    }
+
+    .tense-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 0.06em;
+        color: var(--marker);
+        margin-bottom: 4px;
+    }
+
+    /* the practice table shows one tense column; headers move to the tabs */
+    .table-container {
+        overflow: visible;
+    }
+
+    #practice-thead,
+    #practice-tfoot,
+    .tab-hidden {
+        display: none;
+    }
+
+    #practice-table td {
+        padding: 6px 0;
+        vertical-align: top;
+    }
+
+    /* top-aligned with the input text, also when an answer is shown below the input */
+    #practice-table .pronoun {
+        width: 86px;
+        padding: 14px 8px 0 0;
+    }
+
+    #practice-table input[type="text"] {
+        box-sizing: border-box;
+        min-width: 0;
+        padding: 8px 4px;
+    }
+
+    /* answers: under each input instead of a separate table */
+    #practice-table.show-answers .inline-answer {
+        display: block;
+        padding: 4px 4px 0;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    #answers-container {
+        display: none !important;
+    }
+}
+
+/* Very small phones (e.g. iPhone SE 1st gen): keep "Check answer" on one line */
+@media (max-width: 340px) {
+    .controls button {
+        padding: 12px 4px;
+        font-size: 14px;
     }
 }
