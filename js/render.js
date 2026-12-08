@@ -89,16 +89,16 @@ export function renderAnswerTable(verb, { thead, tbody }) {
     );
 }
 
-// Colours each filled-in input green or red. Empty inputs keep their current colour.
+// Marks each filled-in input as correct or wrong (colours are in CSS).
+// Empty inputs keep their current mark.
 export function markAnswers(tbody, verb, checkAnswer) {
     const tenses = getVerbTenses(verb);
     tbody.querySelectorAll("tr").forEach((tr, row) => {
         tr.querySelectorAll("input").forEach((input, col) => {
             const result = checkAnswer(input.value, verb.forms[tenses[col].id][row]);
             if (result === "empty") return;
-            const color = result === "correct" ? "#4caf50" : "#f44336";
-            input.style.color = color;
-            input.style.borderBottomColor = color;
+            input.classList.toggle("is-correct", result === "correct");
+            input.classList.toggle("is-wrong", result === "wrong");
         });
     });
 }

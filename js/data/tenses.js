@@ -4,12 +4,13 @@
 export const PRONOUNS = ["yo", "tú", "él / ella", "nts.", "vts.", "ellos/as"];
 
 // Columns, in display order. A verb shows only the tenses it defines.
+// Titles use the names common in Spanish textbooks from Spain (the RAE name in brackets where it differs).
 export const TENSES = [
-    { id: "present", title: "PRESENT", marker: "CADA DÍA" },
-    { id: "progressive", title: "PRESENT PROGRESSIVE", marker: "AHORA" },
-    { id: "past", title: "PAST", marker: "AYER" },
-    { id: "perfect", title: "PRESENT PERFECT", marker: "YA" },
-    { id: "future", title: "FUTURE", marker: "MAÑANA" }
+    { id: "present", title: "Presente", marker: "CADA DÍA" }, // hago
+    { id: "progressive", title: "Presente continuo", marker: "AHORA" }, // estoy haciendo (estar + gerundio)
+    { id: "past", title: "Pretérito indefinido", marker: "AYER" }, // hice (pretérito perfecto simple)
+    { id: "perfect", title: "Pretérito perfecto", marker: "YA" }, // he hecho (pretérito perfecto compuesto)
+    { id: "future", title: "Futuro simple", marker: "MAÑANA" } // haré
 ];
 
 // Labels shown next to the verb name in the answers header.
