@@ -14,7 +14,14 @@
                 <div class="controls">
                     <button id="btn-random">Random new verb</button>
                     <button id="btn-check-answers" class="btn-check">Check answer</button>
-                    <button id="btn-show-answers" class="btn-secondary">Show answer</button>
+                    <button
+                        id="btn-toggle-answers"
+                        class="btn-secondary"
+                        aria-controls="answers-container"
+                        aria-expanded="false"
+                    >
+                        Show answer
+                    </button>
                 </div>
 
                 <h1>Fill in the table for the verb: <span id="verb-display" class="verb-highlight"></span></h1>
@@ -42,7 +49,7 @@
             </div>
 
             <aside class="sidebar">
-                <h2>Lista Czasowników</h2>
+                <h2>Verb List</h2>
                 <ul id="verb-list"></ul>
             </aside>
         </div>

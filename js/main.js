@@ -16,7 +16,7 @@ const dom = {
     answersContainer: $("answers-container"),
     btnRandom: $("btn-random"),
     btnCheck: $("btn-check-answers"),
-    btnShow: $("btn-show-answers"),
+    btnToggleAnswers: $("btn-toggle-answers"),
     practice: { thead: $("practice-thead"), tbody: $("practice-tbody"), tfoot: $("practice-tfoot") },
     answer: { thead: $("answer-thead"), tbody: $("answer-tbody") }
 };
@@ -32,9 +32,7 @@ function selectVerb(verbKey) {
     dom.answerVerbType.textContent = getTypeLabel(VERBS[verbKey].type);
 
     renderPracticeTable(VERBS[verbKey], dom.practice);
-
-    dom.answersContainer.style.display = "none";
-    dom.btnShow.style.display = "inline-block";
+    setAnswersVisible(false);
 }
 
 function randomizeVerb() {
@@ -42,10 +40,16 @@ function randomizeVerb() {
     selectVerb(verbKeys[randomIndex]);
 }
 
-function showAnswers() {
-    renderAnswerTable(VERBS[getCurrentVerb()], dom.answer);
-    dom.answersContainer.style.display = "block";
-    dom.btnShow.style.display = "none";
+// Shows or hides the answers table; the button label follows the state.
+function setAnswersVisible(visible) {
+    if (visible) renderAnswerTable(VERBS[getCurrentVerb()], dom.answer);
+    dom.answersContainer.style.display = visible ? "block" : "none";
+    dom.btnToggleAnswers.textContent = visible ? "Hide answer" : "Show answer";
+    dom.btnToggleAnswers.setAttribute("aria-expanded", String(visible));
+}
+
+function toggleAnswers() {
+    setAnswersVisible(dom.answersContainer.style.display !== "block");
 }
 
 function checkAnswers() {
@@ -54,7 +58,7 @@ function checkAnswers() {
 
 dom.btnRandom.addEventListener("click", randomizeVerb);
 dom.btnCheck.addEventListener("click", checkAnswers);
-dom.btnShow.addEventListener("click", showAnswers);
+dom.btnToggleAnswers.addEventListener("click", toggleAnswers);
 enableArrowNavigation(dom.practice.tbody);
 
 renderVerbList(dom.verbList, verbKeys, selectVerb);
