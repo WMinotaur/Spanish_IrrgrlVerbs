@@ -47,7 +47,7 @@ JavaScript modules do not load from `file://`, so opening `index.html` by double
 Serve the folder over HTTP instead:
 
 - VS Code: right-click `index.html` → **Show Preview** (Live Preview extension), or
-- `npm run serve` and open http://127.0.0.1:4173
+- `python3 -m http.server 4173` and open http://127.0.0.1:4173
 
 ### Project structure
 
@@ -62,8 +62,6 @@ js/keyboard.js        arrow-key navigation in the table
 js/state.js           current verb
 js/data/tenses.js     pronouns, tenses, verb type labels
 js/data/verbs.js      verb conjugations
-tests/unit/           Vitest tests (logic + data validation)
-tests/e2e/            Playwright tests (whole page in a browser)
 ```
 
 ### Adding a verb
@@ -83,17 +81,3 @@ yo, tú, él/ella, nts., vts., ellos/as. Put the irregular part in square bracke
 
 Available tenses: `present`, `progressive`, `past`, `perfect`, `future` — tenses you leave out are not shown.
 `type` is one of the keys of `VERB_TYPES` in `js/data/tenses.js`, or `null`.
-
-### Tests and checks
-
-```bash
-npm install
-npx playwright install chromium   # once, or use a system browser: CHROMIUM_PATH=/usr/bin/chromium
-npm run lint          # ESLint
-npm run format        # Prettier (format:check only checks)
-npm test              # unit tests
-npm run test:e2e      # browser tests
-npm run check         # everything above
-```
-
-The same checks run on GitHub for pull requests and before every deployment to GitHub Pages.

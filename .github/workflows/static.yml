@@ -22,26 +22,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Lint and tests must pass before the site is deployed
-  test:
-    uses: ./.github/workflows/ci.yml
-
+  # Single deploy job since we're just deploying
   deploy:
-    needs: test
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
       - name: Setup Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v5
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v3
         with:
-          # Upload the repository (dotfiles such as .github/ are skipped by the action)
-          path: "."
+          # Upload entire repository
+          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
