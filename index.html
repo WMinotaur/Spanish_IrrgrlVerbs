@@ -306,22 +306,52 @@
 
     <script>
         const verbDatabase = {
-            "ver": {
+            "beber": {
                 type: "(irregular verb)",
-                columns: [
-                    { title: "PRESENT" },
-                    { title: "PRESENT PROGRESSIVE" },
-                    { title: "PAST" },
-                    { title: "PRESENT PERFECT" },
-                    { title: "FUTURE" }
-                ],
+                columns: [{ title: "PRESENT" }, { title: "PRESENT PROGRESSIVE" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
-                    { pronoun: "yo", forms: ["veo", "estoy viendo", "v<span class='hl'>i</span>", "he v<span class='hl'>ist</span>o", "veré"] },
-                    { pronoun: "tú", forms: ["ves", "estás viendo", "viste", "has v<span class='hl'>ist</span>o", "verás"] },
-                    { pronoun: "él / ella", forms: ["ve", "está viendo", "v<span class='hl'>io</span>", "ha v<span class='hl'>ist</span>o", "verá"] },
-                    { pronoun: "nts.", forms: ["vemos", "estamos viendo", "vimos", "hemos v<span class='hl'>ist</span>o", "veremos"] },
-                    { pronoun: "vts.", forms: ["v<span class='hl'>e</span>is", "estáis viendo", "visteis", "habéis v<span class='hl'>ist</span>o", "veréis"] },
-                    { pronoun: "ellos/as", forms: ["ven", "están viendo", "vieron", "han v<span class='hl'>ist</span>o", "verán"] }
+                    { pronoun: "yo", forms: ["bebo", "estoy bebiendo", "bebí", "he bebido", "beberé"] },
+                    { pronoun: "tú", forms: ["bebes", "estás bebiendo", "bebiste", "has bebido", "beberás"] },
+                    { pronoun: "él / ella", forms: ["bebe", "está bebiendo", "bebió", "ha bebido", "beberá"] },
+                    { pronoun: "nts.", forms: ["bebemos", "estamos bebiendo", "bebimos", "hemos bebido", "beberemos"] },
+                    { pronoun: "vts.", forms: ["bebéis", "estáis bebiendo", "bebisteis", "habéis bebido", "beberéis"] },
+                    { pronoun: "ellos/as", forms: ["beben", "están bebiendo", "bebieron", "han bebido", "beberán"] }
+                ]
+            },
+            "cerrar": {
+                type: "(stem-changing verb)",
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["c<span class='hl'>ie</span>rro", "cerré", "he cerrado", "cerraré"] },
+                    { pronoun: "tú", forms: ["c<span class='hl'>ie</span>rras", "cerraste", "has cerrado", "cerrarás"] },
+                    { pronoun: "él / ella", forms: ["c<span class='hl'>ie</span>rra", "cerró", "ha cerrado", "cerrará"] },
+                    { pronoun: "nts.", forms: ["cerramos", "cerramos", "hemos cerrado", "cerraremos"] },
+                    { pronoun: "vts.", forms: ["cerráis", "cerrasteis", "habéis cerrado", "cerraréis"] },
+                    { pronoun: "ellos/as", forms: ["c<span class='hl'>ie</span>rran", "cerraron", "han cerrado", "cerrarán"] }
+                ]
+            },
+            "conocer": {
+                type: "(irregular verb)",
+                columns: [{ title: "PRESENT" }, { title: "PRESENT PROGRESSIVE" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["con<span class='hl'>oz</span>co", "estoy conociendo", "conocí", "he conocido", "conoceré"] },
+                    { pronoun: "tú", forms: ["conoces", "estás conociendo", "conociste", "has conocido", "conocerás"] },
+                    { pronoun: "él / ella", forms: ["conoce", "está conociendo", "conoció", "ha conocido", "conocerá"] },
+                    { pronoun: "nts.", forms: ["conocemos", "estamos conociendo", "conocimos", "hemos conocido", "conoceremos"] },
+                    { pronoun: "vts.", forms: ["conocéis", "estáis conociendo", "conocisteis", "habéis conocido", "conoceréis"] },
+                    { pronoun: "ellos/as", forms: ["conocen", "están conociendo", "conocieron", "han conocido", "conocerán"] }
+                ]
+            },
+            "dar": {
+                type: "",
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["do<span class='hl'>y</span>", "d<span class='hl'>i</span>", "he dado", "daré"] },
+                    { pronoun: "tú", forms: ["das", "d<span class='hl'>i</span>ste", "has dado", "darás"] },
+                    { pronoun: "él / ella", forms: ["da", "d<span class='hl'>io</span>", "ha dado", "dará"] },
+                    { pronoun: "nts.", forms: ["damos", "d<span class='hl'>i</span>mos", "hemos dado", "daremos"] },
+                    { pronoun: "vts.", forms: ["dais", "d<span class='hl'>i</span>steis", "habéis dado", "daréis"] },
+                    { pronoun: "ellos/as", forms: ["dan", "d<span class='hl'>i</span>eron", "han dado", "darán"] }
                 ]
             },
             "decir": {
@@ -342,21 +372,28 @@
                     { pronoun: "ellos/as", forms: ["d<span class='hl'>i</span>cen", "están d<span class='hl'>i</span>ciendo", "d<span class='hl'>ij</span>eron", "han d<span class='hl'>ich</span>o", "d<span class='hl'>ir</span>án"] }
                 ]
             },
-            "salir": {
-                type: "(irregular verb)",
-                columns: [
-                    { title: "PRESENT" },
-                    { title: "PAST" },
-                    { title: "PRESENT PERFECT" },
-                    { title: "FUTURE" }
-                ],
+            "dormir": {
+                type: "(stem-changing irregular verb)",
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
                 conjugations: [
-                    { pronoun: "yo", forms: ["sal<span class='hl'>g</span>o", "salí", "he salido", "sal<span class='hl'>dr</span>é"] },
-                    { pronoun: "tú", forms: ["sales", "saliste", "has salido", "sal<span class='hl'>dr</span>ás"] },
-                    { pronoun: "él / ella", forms: ["sale", "salió", "ha salido", "sal<span class='hl'>dr</span>á"] },
-                    { pronoun: "nts.", forms: ["salimos", "salimos", "hemos salido", "sal<span class='hl'>dr</span>emos"] },
-                    { pronoun: "vts.", forms: ["salís", "salisteis", "habéis salido", "sal<span class='hl'>dr</span>éis"] },
-                    { pronoun: "ellos/as", forms: ["salen", "salieron", "han salido", "sal<span class='hl'>dr</span>án"] }
+                    { pronoun: "yo", forms: ["d<span class='hl'>ue</span>rmo", "dormí", "he dormido", "dormiré"] },
+                    { pronoun: "tú", forms: ["d<span class='hl'>ue</span>rmes", "dormiste", "has dormido", "dormirás"] },
+                    { pronoun: "él / ella", forms: ["d<span class='hl'>ue</span>rme", "d<span class='hl'>u</span>rmió", "ha dormido", "dormirá"] },
+                    { pronoun: "nts.", forms: ["dormimos", "dormimos", "hemos dormido", "dormiremos"] },
+                    { pronoun: "vts.", forms: ["dormís", "dormisteis", "habéis dormido", "dormiréis"] },
+                    { pronoun: "ellos/as", forms: ["d<span class='hl'>ue</span>rmen", "d<span class='hl'>u</span>rmieron", "han dormido", "dormirán"] }
+                ]
+            },
+            "encontrar": {
+                type: "(stem-changing verb)",
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["enc<span class='hl'>ue</span>ntro", "encontré", "he encontrado", "encontraré"] },
+                    { pronoun: "tú", forms: ["enc<span class='hl'>ue</span>ntras", "encontraste", "has encontrado", "encontrarás"] },
+                    { pronoun: "él / ella", forms: ["enc<span class='hl'>ue</span>ntra", "encontró", "ha encontrado", "encontrará"] },
+                    { pronoun: "nts.", forms: ["encontramos", "encontramos", "hemos encontrado", "encontraremos"] },
+                    { pronoun: "vts.", forms: ["encontráis", "encontrasteis", "habéis encontrado", "encontraréis"] },
+                    { pronoun: "ellos/as", forms: ["enc<span class='hl'>ue</span>ntran", "encontraron", "han encontrado", "encontrarán"] }
                 ]
             },
             "hacer": {
@@ -377,6 +414,54 @@
                     { pronoun: "ellos/as", forms: ["hacen", "están haciendo", "h<span class='hl'>ic</span>ieron", "han h<span class='hl'>ech</span>o", "h<span class='hl'>ar</span>án"] }
                 ]
             },
+            "ir": {
+                type: "(irregular verb)",
+                columns: [{ title: "PRESENT" }, { title: "PRESENT PROGRESSIVE" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["v<span class='hl'>oy</span>", "estoy y<span class='hl'>e</span>ndo", "f<span class='hl'>ui</span>", "he ido", "<span class='hl'>ir</span>é"] },
+                    { pronoun: "tú", forms: ["vas", "estás y<span class='hl'>e</span>ndo", "f<span class='hl'>ui</span>ste", "has ido", "<span class='hl'>ir</span>ás"] },
+                    { pronoun: "él / ella", forms: ["va", "está y<span class='hl'>e</span>ndo", "f<span class='hl'>ue</span>", "ha ido", "<span class='hl'>ir</span>á"] },
+                    { pronoun: "nts.", forms: ["vamos", "estamos y<span class='hl'>e</span>ndo", "f<span class='hl'>ui</span>mos", "hemos ido", "<span class='hl'>ir</span>emos"] },
+                    { pronoun: "vts.", forms: ["vais", "estáis y<span class='hl'>e</span>ndo", "f<span class='hl'>ui</span>steis", "habéis ido", "<span class='hl'>ir</span>éis"] },
+                    { pronoun: "ellos/as", forms: ["van", "están y<span class='hl'>e</span>ndo", "f<span class='hl'>ue</span>ron", "han ido", "<span class='hl'>ir</span>án"] }
+                ]
+            },
+            "jugar": {
+                type: "(stem-changing verb)",
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["j<span class='hl'>ue</span>go", "jugué", "he jugado", "jugaré"] },
+                    { pronoun: "tú", forms: ["j<span class='hl'>ue</span>gas", "jugaste", "has jugado", "jugarás"] },
+                    { pronoun: "él / ella", forms: ["j<span class='hl'>ue</span>ga", "jugó", "ha jugado", "jugará"] },
+                    { pronoun: "nts.", forms: ["jugamos", "jugamos", "hemos jugado", "jugaremos"] },
+                    { pronoun: "vts.", forms: ["jugáis", "jugasteis", "habéis jugado", "jugaréis"] },
+                    { pronoun: "ellos/as", forms: ["j<span class='hl'>ue</span>gan", "jugaron", "han jugado", "jugarán"] }
+                ]
+            },
+            "pedir": {
+                type: "(stem-changing irregular verb)",
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["p<span class='hl'>i</span>do", "pedí", "he pedido", "pediré"] },
+                    { pronoun: "tú", forms: ["p<span class='hl'>i</span>des", "pediste", "has pedido", "pedirás"] },
+                    { pronoun: "él / ella", forms: ["p<span class='hl'>i</span>de", "p<span class='hl'>i</span>dió", "ha pedido", "pedirá"] },
+                    { pronoun: "nts.", forms: ["pedimos", "pedimos", "hemos pedido", "pediremos"] },
+                    { pronoun: "vts.", forms: ["pedís", "pedisteis", "habéis pedido", "pediréis"] },
+                    { pronoun: "ellos/as", forms: ["p<span class='hl'>i</span>den", "p<span class='hl'>i</span>dieron", "han pedido", "pedirán"] }
+                ]
+            },
+            "perder": {
+                type: "(stem-changing verb)",
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["p<span class='hl'>ie</span>rdo", "perdí", "he perdido", "perderé"] },
+                    { pronoun: "tú", forms: ["p<span class='hl'>ie</span>rdes", "perdiste", "has perdido", "perderás"] },
+                    { pronoun: "él / ella", forms: ["p<span class='hl'>ie</span>rde", "perdió", "ha perdido", "perderá"] },
+                    { pronoun: "nts.", forms: ["perdemos", "perdimos", "hemos perdido", "perderemos"] },
+                    { pronoun: "vts.", forms: ["perdéis", "perdisteis", "habéis perdido", "perderéis"] },
+                    { pronoun: "ellos/as", forms: ["p<span class='hl'>ie</span>rden", "perdieron", "han perdido", "perderán"] }
+                ]
+            },
             "poner": {
                 type: "(irregular verb)",
                 columns: [
@@ -395,22 +480,33 @@
                     { pronoun: "ellos/as", forms: ["ponen", "están poniendo", "p<span class='hl'>us</span>ieron", "han p<span class='hl'>uest</span>o", "pon<span class='hl'>dr</span>án"] }
                 ]
             },
-            "venir": {
+            "querer": {
+                type: "(stem-changing irregular verb)",
+                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+                conjugations: [
+                    { pronoun: "yo", forms: ["qu<span class='hl'>ie</span>ro", "qu<span class='hl'>is</span>e", "he querido", "que<span class='hl'>rr</span>é"] },
+                    { pronoun: "tú", forms: ["qu<span class='hl'>ie</span>res", "qu<span class='hl'>is</span>iste", "has querido", "que<span class='hl'>rr</span>ás"] },
+                    { pronoun: "él / ella", forms: ["qu<span class='hl'>ie</span>re", "qu<span class='hl'>is</span>o", "ha querido", "que<span class='hl'>rr</span>á"] },
+                    { pronoun: "nts.", forms: ["queremos", "qu<span class='hl'>is</span>imos", "hemos querido", "que<span class='hl'>rr</span>emos"] },
+                    { pronoun: "vts.", forms: ["queréis", "qu<span class='hl'>is</span>isteis", "habéis querido", "que<span class='hl'>rr</span>éis"] },
+                    { pronoun: "ellos/as", forms: ["qu<span class='hl'>ie</span>ren", "qu<span class='hl'>is</span>ieron", "han querido", "que<span class='hl'>rr</span>án"] }
+                ]
+            },
+            "salir": {
                 type: "(irregular verb)",
                 columns: [
                     { title: "PRESENT" },
-                    { title: "PRESENT PROGRESSIVE" },
                     { title: "PAST" },
                     { title: "PRESENT PERFECT" },
                     { title: "FUTURE" }
                 ],
                 conjugations: [
-                    { pronoun: "yo", forms: ["ven<span class='hl'>g</span>o", "estoy v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>e", "he venido", "ven<span class='hl'>dr</span>é"] },
-                    { pronoun: "tú", forms: ["v<span class='hl'>i</span>enes", "estás v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>iste", "has venido", "ven<span class='hl'>dr</span>ás"] },
-                    { pronoun: "él / ella", forms: ["v<span class='hl'>i</span>ene", "está v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>o", "ha venido", "ven<span class='hl'>dr</span>á"] },
-                    { pronoun: "nts.", forms: ["venimos", "estamos v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>imos", "hemos venido", "ven<span class='hl'>dr</span>emos"] },
-                    { pronoun: "vts.", forms: ["venís", "estáis v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>isteis", "habéis venido", "ven<span class='hl'>dr</span>éis"] },
-                    { pronoun: "ellos/as", forms: ["v<span class='hl'>i</span>enen", "están v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>ieron", "han venido", "ven<span class='hl'>dr</span>án"] }
+                    { pronoun: "yo", forms: ["sal<span class='hl'>g</span>o", "salí", "he salido", "sal<span class='hl'>dr</span>é"] },
+                    { pronoun: "tú", forms: ["sales", "saliste", "has salido", "sal<span class='hl'>dr</span>ás"] },
+                    { pronoun: "él / ella", forms: ["sale", "salió", "ha salido", "sal<span class='hl'>dr</span>á"] },
+                    { pronoun: "nts.", forms: ["salimos", "salimos", "hemos salido", "sal<span class='hl'>dr</span>emos"] },
+                    { pronoun: "vts.", forms: ["salís", "salisteis", "habéis salido", "sal<span class='hl'>dr</span>éis"] },
+                    { pronoun: "ellos/as", forms: ["salen", "salieron", "han salido", "sal<span class='hl'>dr</span>án"] }
                 ]
             },
             "tener": {
@@ -431,102 +527,43 @@
                     { pronoun: "ellos/as", forms: ["t<span class='hl'>i</span>enen", "están teniendo", "t<span class='hl'>uv</span>ieron", "han tenido", "ten<span class='hl'>dr</span>án"] }
                 ]
             },
-            "cerrar": {
-                type: "(stem-changing verb)",
-                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+            "venir": {
+                type: "(irregular verb)",
+                columns: [
+                    { title: "PRESENT" },
+                    { title: "PRESENT PROGRESSIVE" },
+                    { title: "PAST" },
+                    { title: "PRESENT PERFECT" },
+                    { title: "FUTURE" }
+                ],
                 conjugations: [
-                    { pronoun: "yo", forms: ["c<span class='hl'>ie</span>rro", "cerré", "he cerrado", "cerraré"] },
-                    { pronoun: "tú", forms: ["c<span class='hl'>ie</span>rras", "cerraste", "has cerrado", "cerrarás"] },
-                    { pronoun: "él / ella", forms: ["c<span class='hl'>ie</span>rra", "cerró", "ha cerrado", "cerrará"] },
-                    { pronoun: "nts.", forms: ["cerramos", "cerramos", "hemos cerrado", "cerraremos"] },
-                    { pronoun: "vts.", forms: ["cerráis", "cerrasteis", "habéis cerrado", "cerraréis"] },
-                    { pronoun: "ellos/as", forms: ["c<span class='hl'>ie</span>rran", "cerraron", "han cerrado", "cerrarán"] }
+                    { pronoun: "yo", forms: ["ven<span class='hl'>g</span>o", "estoy v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>e", "he venido", "ven<span class='hl'>dr</span>é"] },
+                    { pronoun: "tú", forms: ["v<span class='hl'>i</span>enes", "estás v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>iste", "has venido", "ven<span class='hl'>dr</span>ás"] },
+                    { pronoun: "él / ella", forms: ["v<span class='hl'>i</span>ene", "está v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>o", "ha venido", "ven<span class='hl'>dr</span>á"] },
+                    { pronoun: "nts.", forms: ["venimos", "estamos v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>imos", "hemos venido", "ven<span class='hl'>dr</span>emos"] },
+                    { pronoun: "vts.", forms: ["venís", "estáis v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>isteis", "habéis venido", "ven<span class='hl'>dr</span>éis"] },
+                    { pronoun: "ellos/as", forms: ["v<span class='hl'>i</span>enen", "están v<span class='hl'>i</span>niendo", "v<span class='hl'>in</span>ieron", "han venido", "ven<span class='hl'>dr</span>án"] }
                 ]
             },
-            "encontrar": {
-                type: "(stem-changing verb)",
-                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
+            "ver": {
+                type: "(irregular verb)",
+                columns: [
+                    { title: "PRESENT" },
+                    { title: "PRESENT PROGRESSIVE" },
+                    { title: "PAST" },
+                    { title: "PRESENT PERFECT" },
+                    { title: "FUTURE" }
+                ],
                 conjugations: [
-                    { pronoun: "yo", forms: ["enc<span class='hl'>ue</span>ntro", "encontré", "he encontrado", "encontraré"] },
-                    { pronoun: "tú", forms: ["enc<span class='hl'>ue</span>ntras", "encontraste", "has encontrado", "encontrarás"] },
-                    { pronoun: "él / ella", forms: ["enc<span class='hl'>ue</span>ntra", "encontró", "ha encontrado", "encontrará"] },
-                    { pronoun: "nts.", forms: ["encontramos", "encontramos", "hemos encontrado", "encontraremos"] },
-                    { pronoun: "vts.", forms: ["encontráis", "encontrasteis", "habéis encontrado", "encontraréis"] },
-                    { pronoun: "ellos/as", forms: ["enc<span class='hl'>ue</span>ntran", "encontraron", "han encontrado", "encontrarán"] }
-                ]
-            },
-            "jugar": {
-                type: "(stem-changing verb)",
-                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
-                conjugations: [
-                    { pronoun: "yo", forms: ["j<span class='hl'>ue</span>go", "jugué", "he jugado", "jugaré"] },
-                    { pronoun: "tú", forms: ["j<span class='hl'>ue</span>gas", "jugaste", "has jugado", "jugarás"] },
-                    { pronoun: "él / ella", forms: ["j<span class='hl'>ue</span>ga", "jugó", "ha jugado", "jugará"] },
-                    { pronoun: "nts.", forms: ["jugamos", "jugamos", "hemos jugado", "jugaremos"] },
-                    { pronoun: "vts.", forms: ["jugáis", "jugasteis", "habéis jugado", "jugaréis"] },
-                    { pronoun: "ellos/as", forms: ["j<span class='hl'>ue</span>gan", "jugaron", "han jugado", "jugarán"] }
-                ]
-            },
-            "dormir": {
-                type: "(stem-changing irregular verb)",
-                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
-                conjugations: [
-                    { pronoun: "yo", forms: ["d<span class='hl'>ue</span>rmo", "dormí", "he dormido", "dormiré"] },
-                    { pronoun: "tú", forms: ["d<span class='hl'>ue</span>rmes", "dormiste", "has dormido", "dormirás"] },
-                    { pronoun: "él / ella", forms: ["d<span class='hl'>ue</span>rme", "d<span class='hl'>u</span>rmió", "ha dormido", "dormirá"] },
-                    { pronoun: "nts.", forms: ["dormimos", "dormimos", "hemos dormido", "dormiremos"] },
-                    { pronoun: "vts.", forms: ["dormís", "dormisteis", "habéis dormido", "dormiréis"] },
-                    { pronoun: "ellos/as", forms: ["d<span class='hl'>ue</span>rmen", "d<span class='hl'>u</span>rmieron", "han dormido", "dormirán"] }
-                ]
-            },
-            "querer": {
-                type: "(stem-changing irregular verb)",
-                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
-                conjugations: [
-                    { pronoun: "yo", forms: ["qu<span class='hl'>ie</span>ro", "qu<span class='hl'>is</span>e", "he querido", "que<span class='hl'>rr</span>é"] },
-                    { pronoun: "tú", forms: ["qu<span class='hl'>ie</span>res", "qu<span class='hl'>is</span>iste", "has querido", "que<span class='hl'>rr</span>ás"] },
-                    { pronoun: "él / ella", forms: ["qu<span class='hl'>ie</span>re", "qu<span class='hl'>is</span>o", "ha querido", "que<span class='hl'>rr</span>á"] },
-                    { pronoun: "nts.", forms: ["queremos", "qu<span class='hl'>is</span>imos", "hemos querido", "que<span class='hl'>rr</span>emos"] },
-                    { pronoun: "vts.", forms: ["queréis", "qu<span class='hl'>is</span>isteis", "habéis querido", "que<span class='hl'>rr</span>éis"] },
-                    { pronoun: "ellos/as", forms: ["qu<span class='hl'>ie</span>ren", "qu<span class='hl'>is</span>ieron", "han querido", "que<span class='hl'>rr</span>án"] }
-                ]
-            },
-            "pedir": {
-                type: "(stem-changing irregular verb)",
-                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
-                conjugations: [
-                    { pronoun: "yo", forms: ["p<span class='hl'>i</span>do", "pedí", "he pedido", "pediré"] },
-                    { pronoun: "tú", forms: ["p<span class='hl'>i</span>des", "pediste", "has pedido", "pedirás"] },
-                    { pronoun: "él / ella", forms: ["p<span class='hl'>i</span>de", "p<span class='hl'>i</span>dió", "ha pedido", "pedirá"] },
-                    { pronoun: "nts.", forms: ["pedimos", "pedimos", "hemos pedido", "pediremos"] },
-                    { pronoun: "vts.", forms: ["pedís", "pedisteis", "habéis pedido", "pediréis"] },
-                    { pronoun: "ellos/as", forms: ["p<span class='hl'>i</span>den", "p<span class='hl'>i</span>dieron", "han pedido", "pedirán"] }
-                ]
-            },
-            "dar": {
-                type: "",
-                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
-                conjugations: [
-                    { pronoun: "yo", forms: ["do<span class='hl'>y</span>", "d<span class='hl'>i</span>", "he dado", "daré"] },
-                    { pronoun: "tú", forms: ["das", "d<span class='hl'>i</span>ste", "has dado", "darás"] },
-                    { pronoun: "él / ella", forms: ["da", "d<span class='hl'>io</span>", "ha dado", "dará"] },
-                    { pronoun: "nts.", forms: ["damos", "d<span class='hl'>i</span>mos", "hemos dado", "daremos"] },
-                    { pronoun: "vts.", forms: ["dais", "d<span class='hl'>i</span>steis", "habéis dado", "daréis"] },
-                    { pronoun: "ellos/as", forms: ["dan", "d<span class='hl'>i</span>eron", "han dado", "darán"] }
-                ]
-            },
-            "perder": {
-                type: "(stem-changing verb)",
-                columns: [{ title: "PRESENT" }, { title: "PAST" }, { title: "PRESENT PERFECT" }, { title: "FUTURE" }],
-                conjugations: [
-                    { pronoun: "yo", forms: ["p<span class='hl'>ie</span>rdo", "perdí", "he perdido", "perderé"] },
-                    { pronoun: "tú", forms: ["p<span class='hl'>ie</span>rdes", "perdiste", "has perdido", "perderás"] },
-                    { pronoun: "él / ella", forms: ["p<span class='hl'>ie</span>rde", "perdió", "ha perdido", "perderá"] },
-                    { pronoun: "nts.", forms: ["perdemos", "perdimos", "hemos perdido", "perderemos"] },
-                    { pronoun: "vts.", forms: ["perdéis", "perdisteis", "habéis perdido", "perderéis"] },
-                    { pronoun: "ellos/as", forms: ["p<span class='hl'>ie</span>rden", "perdieron", "han perdido", "perderán"] }
+                    { pronoun: "yo", forms: ["veo", "estoy viendo", "v<span class='hl'>i</span>", "he v<span class='hl'>ist</span>o", "veré"] },
+                    { pronoun: "tú", forms: ["ves", "estás viendo", "viste", "has v<span class='hl'>ist</span>o", "verás"] },
+                    { pronoun: "él / ella", forms: ["ve", "está viendo", "v<span class='hl'>io</span>", "ha v<span class='hl'>ist</span>o", "verá"] },
+                    { pronoun: "nts.", forms: ["vemos", "estamos viendo", "vimos", "hemos v<span class='hl'>ist</span>o", "veremos"] },
+                    { pronoun: "vts.", forms: ["v<span class='hl'>e</span>is", "estáis viendo", "visteis", "habéis v<span class='hl'>ist</span>o", "veréis"] },
+                    { pronoun: "ellos/as", forms: ["ven", "están viendo", "vieron", "han v<span class='hl'>ist</span>o", "verán"] }
                 ]
             }
+
         };
 
         const timeMarkers = {
