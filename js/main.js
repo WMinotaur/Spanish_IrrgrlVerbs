@@ -4,15 +4,9 @@ import { getTypeLabel } from "./data/tenses.js";
 import { getCurrentVerb, setCurrentVerb } from "./state.js";
 import { checkAnswer } from "./quiz.js";
 import { enableArrowNavigation } from "./keyboard.js";
-import {
-    renderVerbList,
-    markVerbInList,
-    renderPracticeTable,
-    renderAnswerTable,
-    markAnswers
-} from "./render.js";
+import { renderVerbList, markVerbInList, renderPracticeTable, renderAnswerTable, markAnswers } from "./render.js";
 
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 
 const dom = {
     verbList: $("verb-list"),

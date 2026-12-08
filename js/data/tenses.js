@@ -14,7 +14,7 @@ export const TENSES = [
 
 // Labels shown next to the verb name in the answers header.
 export const VERB_TYPES = {
-    "irregular": "(irregular verb)",
+    irregular: "(irregular verb)",
     "stem-changing": "(stem-changing verb)",
     "stem-changing-irregular": "(stem-changing irregular verb)"
 };
@@ -25,5 +25,5 @@ export function getTypeLabel(type) {
 
 // Tenses defined for the given verb, in display order.
 export function getVerbTenses(verb) {
-    return TENSES.filter(tense => tense.id in verb.forms);
+    return TENSES.filter((tense) => tense.id in verb.forms);
 }

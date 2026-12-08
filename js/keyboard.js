@@ -1,7 +1,7 @@
 // Arrow Up / Arrow Down move focus between inputs in the same column.
 
 export function enableArrowNavigation(tbody) {
-    tbody.addEventListener("keydown", event => {
+    tbody.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
 
         const input = event.target;

@@ -8,7 +8,7 @@ export function normalizeAnswer(text) {
         .toLowerCase()
         .trim()
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "");
+        .replace(/[\u0300-\u036f]/g, "");
 }
 
 // Returns "correct", "wrong" or "empty" for one table cell.
