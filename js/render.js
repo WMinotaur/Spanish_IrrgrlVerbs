@@ -12,18 +12,20 @@ function el(tag, { className, text } = {}) {
 function headerRow(tenses, { className, cellText }) {
     const tr = el("tr", { className });
     tr.append(el("th"));
-    tenses.forEach(tense => tr.append(el("th", { text: cellText(tense) })));
+    tenses.forEach((tense) => tr.append(el("th", { text: cellText(tense) })));
     return tr;
 }
 
 // Sidebar list of verbs. onSelect(verbKey) is called when an item is clicked.
 export function renderVerbList(listEl, verbKeys, onSelect) {
-    listEl.replaceChildren(...verbKeys.map(verbKey => {
-        const li = el("li", { text: verbKey });
-        li.id = "sidebar-verb-" + verbKey;
-        li.addEventListener("click", () => onSelect(verbKey));
-        return li;
-    }));
+    listEl.replaceChildren(
+        ...verbKeys.map((verbKey) => {
+            const li = el("li", { text: verbKey });
+            li.id = "sidebar-verb-" + verbKey;
+            li.addEventListener("click", () => onSelect(verbKey));
+            return li;
+        })
+    );
 }
 
 // Crosses out the previously practised verb and marks the current one.
@@ -43,42 +45,48 @@ export function markVerbInList(previousKey, currentKey) {
 export function renderPracticeTable(verb, { thead, tbody, tfoot }) {
     const tenses = getVerbTenses(verb);
 
-    thead.replaceChildren(headerRow(tenses, { cellText: tense => tense.title }));
-    tfoot.replaceChildren(headerRow(tenses, { className: "time-markers", cellText: tense => tense.marker }));
+    thead.replaceChildren(headerRow(tenses, { cellText: (tense) => tense.title }));
+    tfoot.replaceChildren(headerRow(tenses, { className: "time-markers", cellText: (tense) => tense.marker }));
 
-    tbody.replaceChildren(...PRONOUNS.map(pronoun => {
-        const tr = el("tr");
-        tr.append(el("td", { className: "pronoun", text: pronoun }));
-        tenses.forEach(() => {
-            const input = el("input");
-            input.type = "text";
-            input.autocomplete = "off";
-            const td = el("td");
-            td.append(input);
-            tr.append(td);
-        });
-        return tr;
-    }));
+    tbody.replaceChildren(
+        ...PRONOUNS.map((pronoun) => {
+            const tr = el("tr");
+            tr.append(el("td", { className: "pronoun", text: pronoun }));
+            tenses.forEach(() => {
+                const input = el("input");
+                input.type = "text";
+                input.autocomplete = "off";
+                const td = el("td");
+                td.append(input);
+                tr.append(td);
+            });
+            return tr;
+        })
+    );
 }
 
 // Table with the correct forms; irregular parts are highlighted.
 export function renderAnswerTable(verb, { thead, tbody }) {
     const tenses = getVerbTenses(verb);
 
-    thead.replaceChildren(headerRow(tenses, { cellText: tense => tense.title }));
+    thead.replaceChildren(headerRow(tenses, { cellText: (tense) => tense.title }));
 
-    tbody.replaceChildren(...PRONOUNS.map((pronoun, row) => {
-        const tr = el("tr");
-        tr.append(el("td", { className: "pronoun", text: pronoun }));
-        tenses.forEach(tense => {
-            const td = el("td");
-            td.append(...parseForm(verb.forms[tense.id][row]).map(segment =>
-                segment.highlight ? el("span", { className: "hl", text: segment.text }) : segment.text
-            ));
-            tr.append(td);
-        });
-        return tr;
-    }));
+    tbody.replaceChildren(
+        ...PRONOUNS.map((pronoun, row) => {
+            const tr = el("tr");
+            tr.append(el("td", { className: "pronoun", text: pronoun }));
+            tenses.forEach((tense) => {
+                const td = el("td");
+                td.append(
+                    ...parseForm(verb.forms[tense.id][row]).map((segment) =>
+                        segment.highlight ? el("span", { className: "hl", text: segment.text }) : segment.text
+                    )
+                );
+                tr.append(td);
+            });
+            return tr;
+        })
+    );
 }
 
 // Colours each filled-in input green or red. Empty inputs keep their current colour.

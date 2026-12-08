@@ -1,52 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Verb Conjugation - Practice</title>
+        <link rel="stylesheet" href="css/styles.css" />
+        <script type="module" src="js/main.js"></script>
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verb Conjugation - Practice</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <script type="module" src="js/main.js"></script>
-</head>
+    <body>
+        <div class="layout-wrapper">
+            <div class="main-content">
+                <div class="controls">
+                    <button id="btn-random">Random new verb</button>
+                    <button id="btn-check-answers" class="btn-check">Check answer</button>
+                    <button id="btn-show-answers" class="btn-secondary">Show answer</button>
+                </div>
 
-<body>
+                <h1>Fill in the table for the verb: <span id="verb-display" class="verb-highlight"></span></h1>
 
-    <div class="layout-wrapper">
-        <div class="main-content">
-            <div class="controls">
-                <button id="btn-random">Random new verb</button>
-                <button id="btn-check-answers" class="btn-check">Check answer</button>
-                <button id="btn-show-answers" class="btn-secondary">Show answer</button>
-            </div>
-
-            <h1>Fill in the table for the verb: <span id="verb-display" class="verb-highlight"></span></h1>
-
-            <div class="table-container">
-                <table id="practice-table">
-                    <thead id="practice-thead"></thead>
-                    <tbody id="practice-tbody"></tbody>
-                    <tfoot id="practice-tfoot"></tfoot>
-                </table>
-            </div>
-
-            <div id="answers-container">
-                <h2>Answers: <span id="answer-verb-name" class="verb-highlight"></span><span id="answer-verb-type"
-                        class="verb-type"></span></h2>
                 <div class="table-container">
-                    <table id="conjugationTable">
-                        <thead id="answer-thead"></thead>
-                        <tbody id="answer-tbody"></tbody>
+                    <table id="practice-table">
+                        <thead id="practice-thead"></thead>
+                        <tbody id="practice-tbody"></tbody>
+                        <tfoot id="practice-tfoot"></tfoot>
                     </table>
                 </div>
+
+                <div id="answers-container">
+                    <h2>
+                        Answers: <span id="answer-verb-name" class="verb-highlight"></span
+                        ><span id="answer-verb-type" class="verb-type"></span>
+                    </h2>
+                    <div class="table-container">
+                        <table id="conjugationTable">
+                            <thead id="answer-thead"></thead>
+                            <tbody id="answer-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
+
+            <aside class="sidebar">
+                <h2>Lista Czasowników</h2>
+                <ul id="verb-list"></ul>
+            </aside>
         </div>
-
-        <aside class="sidebar">
-            <h2>Lista Czasowników</h2>
-            <ul id="verb-list"></ul>
-        </aside>
-    </div>
-
-</body>
-
+    </body>
 </html>

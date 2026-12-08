@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+package-lock.json
+screenshots/
+
+# Verb tables are kept one tense per line for readability;
+# Prettier would split long lines into one form per line.
+js/data/verbs.js
