@@ -4,6 +4,8 @@ const PORT = 4173;
 
 export default defineConfig({
     testDir: "tests/e2e",
+    // *.e2e.js instead of *.spec.js so Vitest (which picks up *.spec.js / *.test.js) ignores these
+    testMatch: "**/*.e2e.js",
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 0,
     reporter: process.env.CI ? "github" : "list",

@@ -13,6 +13,24 @@
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run format:check && npm test && npm run test:e2e"
   },
+  "prettier": {
+    "tabWidth": 4,
+    "printWidth": 120,
+    "trailingComma": "none",
+    "overrides": [
+      {
+        "files": [
+          "*.json",
+          "*.yml",
+          "*.yaml",
+          "*.md"
+        ],
+        "options": {
+          "tabWidth": 2
+        }
+      }
+    ]
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
